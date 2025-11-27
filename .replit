@@ -1,6 +1,2 @@
-run = "cd application && npm run dev"
-entrypoint = "main.sh"
-modules = ["nodejs-20"]
-
 [agent]
 expertMode = true
