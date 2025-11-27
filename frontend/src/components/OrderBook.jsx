@@ -1,72 +1,67 @@
-export default function OrderBook({ orders, selectedPair }) {
-  const filteredOrders = orders.filter(o => o.symbol === selectedPair)
-  const buyOrders = filteredOrders.filter(o => o.type === 'buy').sort((a, b) => b.price - a.price)
-  const sellOrders = filteredOrders.filter(o => o.type === 'sell').sort((a, b) => a.price - b.price)
+export default function OrderBook({ orderBook, currentPrice }) {
+  if (!orderBook) return null
+
+  const maxQty = Math.max(
+    ...orderBook.bids.map(b => b.qty),
+    ...orderBook.asks.map(a => a.qty)
+  )
+
+  const OrderRow = ({ price, qty, isBid, maxQty, currentPrice }) => {
+    const total = price * qty
+    const isNearPrice = Math.abs(price - currentPrice) / currentPrice < 0.01
+    
+    return (
+      <div
+        className="order-row"
+        style={{
+          background: isNearPrice ? 'rgba(255, 255, 0, 0.1)' : isBid ? 'rgba(0, 255, 0, 0.05)' : 'rgba(255, 0, 0, 0.05)',
+          opacity: 0.7 + (qty / maxQty) * 0.3
+        }}
+      >
+        <div>
+          <div className="order-row-label">PRICE</div>
+          <div className="order-row-value" style={{ color: isBid ? '#00ff00' : '#ff0000' }}>
+            ${price.toFixed(2)}
+          </div>
+        </div>
+        <div>
+          <div className="order-row-label">AMOUNT</div>
+          <div className="order-row-value">{qty.toFixed(4)}</div>
+        </div>
+        <div>
+          <div className="order-row-label">TOTAL</div>
+          <div className="order-row-value">${total.toFixed(2)}</div>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="content-section">
-      <h2>📖 Order Book - {selectedPair}</h2>
-      
-      <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem'}}>
-        <div>
-          <h3 style={{color: '#00ff00', marginBottom: '1rem'}}>🟢 Buy Orders</h3>
-          <div className="order-list">
-            {buyOrders.length === 0 ? (
-              <p style={{color: '#888'}}>No buy orders</p>
-            ) : (
-              buyOrders.map((order, i) => (
-                <div key={i} className="order-item buy">
-                  <div className="order-detail">
-                    <label>Trader</label>
-                    <value>{order.username}</value>
-                  </div>
-                  <div className="order-detail">
-                    <label>Amount</label>
-                    <value>{order.amount}</value>
-                  </div>
-                  <div className="order-detail">
-                    <label>Price</label>
-                    <value>${order.price}</value>
-                  </div>
-                  <div className="order-detail">
-                    <label>Total</label>
-                    <value>${(order.amount * order.price).toFixed(2)}</value>
-                  </div>
-                </div>
-              ))
-            )}
+      <div className="section-title">📖 Live Order Book - {orderBook.symbol}</div>
+
+      <div className="order-book">
+        <div className="order-side bids">
+          <h3>🟢 BUY ORDERS (Bids)</h3>
+          <div className="order-rows">
+            {orderBook.bids.map((bid, idx) => (
+              <OrderRow key={idx} price={bid.price} qty={bid.qty} isBid maxQty={maxQty} currentPrice={currentPrice} />
+            ))}
           </div>
         </div>
 
-        <div>
-          <h3 style={{color: '#ff0000', marginBottom: '1rem'}}>🔴 Sell Orders</h3>
-          <div className="order-list">
-            {sellOrders.length === 0 ? (
-              <p style={{color: '#888'}}>No sell orders</p>
-            ) : (
-              sellOrders.map((order, i) => (
-                <div key={i} className="order-item sell">
-                  <div className="order-detail">
-                    <label>Trader</label>
-                    <value>{order.username}</value>
-                  </div>
-                  <div className="order-detail">
-                    <label>Amount</label>
-                    <value>{order.amount}</value>
-                  </div>
-                  <div className="order-detail">
-                    <label>Price</label>
-                    <value>${order.price}</value>
-                  </div>
-                  <div className="order-detail">
-                    <label>Total</label>
-                    <value>${(order.amount * order.price).toFixed(2)}</value>
-                  </div>
-                </div>
-              ))
-            )}
+        <div className="order-side asks">
+          <h3>🔴 SELL ORDERS (Asks)</h3>
+          <div className="order-rows">
+            {orderBook.asks.map((ask, idx) => (
+              <OrderRow key={idx} price={ask.price} qty={ask.qty} isBid={false} maxQty={maxQty} currentPrice={currentPrice} />
+            ))}
           </div>
         </div>
+      </div>
+
+      <div style={{ marginTop: '2rem', padding: '1rem', background: 'rgba(255, 255, 0, 0.1)', borderRadius: '6px', fontSize: '0.9rem', color: '#ff0' }}>
+        <strong>📊 Current Spread:</strong> ${(Math.min(...orderBook.asks.map(a => a.price)) - Math.max(...orderBook.bids.map(b => b.price))).toFixed(2)} USDT
       </div>
     </div>
   )
