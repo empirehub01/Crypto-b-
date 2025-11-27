@@ -1,0 +1,43 @@
+.header {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  padding: 20px;
+  border-bottom: 2px solid #f7931a;
+}
+
+.header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo h1 {
+  font-size: 28px;
+  color: #f7931a;
+  margin: 0;
+}
+
+.logo p {
+  color: #888;
+  font-size: 12px;
+  margin: 5px 0 0 0;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.logout-btn {
+  background: #f7931a;
+  color: #000;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.logout-btn:hover {
+  background: #ff9f1c;
+}

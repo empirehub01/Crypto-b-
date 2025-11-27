@@ -1,0 +1,283 @@
+.trading-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.trading-main {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 20px;
+}
+
+.pair-selector {
+  background: rgba(26, 26, 46, 0.5);
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #333;
+}
+
+.pair-selector h3,
+.price-info h2,
+.order-book h3,
+.order-form h3 {
+  color: #f7931a;
+  margin-bottom: 15px;
+}
+
+.pair-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.pair-btn {
+  background: rgba(247, 147, 26, 0.05);
+  border: 1px solid #333;
+  padding: 10px 15px;
+  border-radius: 6px;
+  color: #e0e0e0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s;
+}
+
+.pair-btn:hover {
+  background: rgba(247, 147, 26, 0.1);
+  border-color: #f7931a;
+}
+
+.pair-btn.active {
+  background: rgba(247, 147, 26, 0.2);
+  border-color: #f7931a;
+  color: #f7931a;
+}
+
+.pair-btn .symbol {
+  font-weight: 600;
+}
+
+.pair-btn .price {
+  color: #aaa;
+  font-size: 12px;
+}
+
+.price-info {
+  background: rgba(26, 26, 46, 0.5);
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #333;
+}
+
+.price-details {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.price-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  background: rgba(247, 147, 26, 0.05);
+  border-radius: 6px;
+}
+
+.price-details .label {
+  color: #888;
+  font-size: 12px;
+}
+
+.price-details .value {
+  color: #f7931a;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.trading-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.order-book {
+  background: rgba(26, 26, 46, 0.5);
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  display: flex;
+  flex-direction: column;
+}
+
+.book-section {
+  flex: 1;
+}
+
+.book-section h4 {
+  color: #888;
+  font-size: 12px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.book-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.book-entry {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px;
+  background: rgba(247, 147, 26, 0.05);
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.book-entry .price {
+  color: #f7931a;
+  font-weight: 600;
+}
+
+.book-entry .volume {
+  color: #aaa;
+}
+
+.asks .book-entry {
+  flex-direction: row-reverse;
+}
+
+.spread {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-top: 1px solid #333;
+  border-bottom: 1px solid #333;
+  margin: 10px 0;
+  font-weight: 600;
+}
+
+.spread .price {
+  color: #f7931a;
+  font-size: 18px;
+}
+
+.order-form {
+  background: rgba(26, 26, 46, 0.5);
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+}
+
+.form-row .tab {
+  flex: 1;
+  background: rgba(247, 147, 26, 0.05);
+  border: 1px solid #333;
+  color: #e0e0e0;
+  padding: 10px;
+  border-radius: 6px;
+  transition: all 0.3s;
+}
+
+.form-row .tab:hover {
+  border-color: #f7931a;
+}
+
+.form-row .tab.active {
+  background: rgba(247, 147, 26, 0.2);
+  border-color: #f7931a;
+  color: #f7931a;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  color: #888;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.form-group input {
+  padding: 10px;
+  background: #0f0f0f;
+  border: 1px solid #333;
+  color: #fff;
+  border-radius: 6px;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  background: rgba(247, 147, 26, 0.1);
+  border-radius: 6px;
+  font-weight: 600;
+  color: #f7931a;
+}
+
+.submit-btn {
+  padding: 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 16px;
+  transition: all 0.3s;
+}
+
+.submit-btn.buy {
+  background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+  color: #fff;
+}
+
+.submit-btn.sell {
+  background: linear-gradient(135deg, #f44336 0%, #da190b 100%);
+  color: #fff;
+}
+
+.submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.submit-btn:disabled {
+  opacity: 0.6;
+}
+
+.empty {
+  text-align: center;
+  color: #666;
+  padding: 10px;
+  font-size: 12px;
+}
+
+@media (max-width: 768px) {
+  .trading-main {
+    grid-template-columns: 1fr;
+  }
+
+  .trading-bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .price-details {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,156 @@
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 20px;
+}
+
+.stats-section h2,
+.chart-section h2,
+.orders-section h2 {
+  color: #f7931a;
+  margin-bottom: 15px;
+  font-size: 20px;
+}
+
+.stats-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, rgba(247, 147, 26, 0.1) 0%, rgba(247, 147, 26, 0.05) 100%);
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stat-card label {
+  color: #888;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.stat-card .value {
+  color: #f7931a;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.chart-section {
+  background: rgba(26, 26, 46, 0.5);
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #333;
+}
+
+.orders-section {
+  background: rgba(26, 26, 46, 0.5);
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #333;
+}
+
+.orders-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.table-header {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  padding: 15px 10px;
+  background: rgba(247, 147, 26, 0.1);
+  border-radius: 8px 8px 0 0;
+  font-weight: 600;
+  color: #f7931a;
+  border-bottom: 1px solid #333;
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  padding: 15px 10px;
+  border-bottom: 1px solid #333;
+  align-items: center;
+}
+
+.table-row:last-child {
+  border-bottom: none;
+}
+
+.table-row .pair {
+  font-weight: 600;
+  color: #f7931a;
+}
+
+.table-row .type {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.table-row .type.buy {
+  background: rgba(76, 175, 80, 0.2);
+  color: #4caf50;
+}
+
+.table-row .type.sell {
+  background: rgba(244, 67, 54, 0.2);
+  color: #f44336;
+}
+
+.table-row .status {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.table-row .status.open {
+  background: rgba(247, 147, 26, 0.2);
+  color: #f7931a;
+}
+
+.table-row .status.closed {
+  background: rgba(76, 175, 80, 0.2);
+  color: #4caf50;
+}
+
+.empty {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+}
+
+@media (max-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .table-header,
+  .table-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stat-card .value {
+    font-size: 18px;
+  }
+}

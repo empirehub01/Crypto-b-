@@ -1,0 +1,157 @@
+.wallet {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.wallet-header {
+  background: rgba(26, 26, 46, 0.5);
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.wallet-header h2 {
+  color: #f7931a;
+}
+
+.total-balance {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.total-balance label {
+  color: #888;
+  font-size: 12px;
+}
+
+.total-balance .balance {
+  color: #f7931a;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.assets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.asset-card {
+  background: linear-gradient(135deg, rgba(247, 147, 26, 0.1) 0%, rgba(247, 147, 26, 0.05) 100%);
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.asset-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.asset-header .icon {
+  font-size: 24px;
+}
+
+.asset-header .symbol {
+  font-weight: 600;
+  color: #f7931a;
+}
+
+.asset-amount {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  word-break: break-word;
+}
+
+.asset-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.action-btn {
+  flex: 1;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #333;
+  font-weight: 600;
+  font-size: 12px;
+  transition: all 0.3s;
+}
+
+.action-btn.deposit {
+  background: rgba(76, 175, 80, 0.1);
+  color: #4caf50;
+}
+
+.action-btn.deposit:hover:not(:disabled) {
+  background: rgba(76, 175, 80, 0.2);
+  border-color: #4caf50;
+}
+
+.action-btn.withdraw {
+  background: rgba(244, 67, 54, 0.1);
+  color: #f44336;
+}
+
+.action-btn.withdraw:hover:not(:disabled) {
+  background: rgba(244, 67, 54, 0.2);
+  border-color: #f44336;
+}
+
+.action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wallet-info {
+  background: rgba(26, 26, 46, 0.5);
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #333;
+}
+
+.wallet-info h3 {
+  color: #f7931a;
+  margin-bottom: 15px;
+}
+
+.info-box {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.info-box p {
+  color: #aaa;
+  line-height: 1.5;
+}
+
+.info-box strong {
+  color: #f7931a;
+}
+
+@media (max-width: 768px) {
+  .wallet-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .total-balance {
+    align-items: flex-start;
+  }
+
+  .assets-grid {
+    grid-template-columns: 1fr;
+  }
+}
