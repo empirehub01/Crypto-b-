@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.local
+dist/
+build/
+*.log
+.DS_Store
+.vscode/
+client/dist/
+server/node_modules/
+client/node_modules/
+pnpm-lock.yaml
+package-lock.json
+yarn.lock

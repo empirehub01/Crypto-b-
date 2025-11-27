@@ -4,7 +4,7 @@
 
 <h1 align='center'>Build an Application with Solidity, thirdweb & React</h1>
 
-<p align='center'>This template extends from the <a href='https://replit.com/@thirdweb-dev/Get-Started-with-Solidity-using-Hardhat-and-thirdweb-deploy'>Greeter contract template</a> by building an application on top of the smart contract.</p>
+<p align='center'>This template extends from the <a href='https://replit.com/@thirdweb/Get-Started-with-Solidity-using-Hardhat-and-thirdweb-deploy'>Greeter contract template</a> by building an application on top of the smart contract.</p>
 
 <br />
 
@@ -29,6 +29,8 @@ cd application
 Then, run the development server:
 
 ```bash
+npm install # Install dependencies first
+
 npm run dev
 ```
 
@@ -54,6 +56,7 @@ cd contract
 Use [thirdweb deploy](https://portal.thirdweb.com/thirdweb-deploy) to deploy the contract:
 
 ```bash
+npm install # Install dependencies first
 npx thirdweb deploy
 ```
 
@@ -75,14 +78,17 @@ We configure the desired blockchain/network in the [`_app.js`](./application/pag
 const activeChainId = ChainId.Goerli;
 ```
 
-Now we can easily call the functions of our [`Greeter`](./contract/Greeter.sol) contract, such as the `greet` and `setGreeting` contract:
+Now we can easily call the functions of our [`Greeter`](./contract/Greeter.sol) contract, such as the `greet` and `setGreeting` contract by using the [useContractData](https://portal.thirdweb.com/react/react.usecontractdata) hook to read, and the [useContractCall](https://portal.thirdweb.com/react/react.usecontractcall) hook to write data.
 
 ```jsx
-// Greet function (read message)
-await contract?.call("greet");
+// Read the current greeting
+const { data: currentGreeting, isLoading } = useContractData(contract, "greet");
 
-// Set greeting function (write message)
-await contract?.call("setGreeting", newGreeting);
+// Write a new greeting
+const { mutate: writeGreeting, isLoading: isWriting } = useContractCall(
+  contract,
+  "setGreeting"
+);
 ```
 
 ### Connecting to user wallets
@@ -93,4 +99,4 @@ To connect a user's wallet, we use one of thirdweb's [wallet connection hooks](h
 
 ## What's next?
 
-Learn how to use thirdweb's [Contract Extensions](https://portal.thirdweb.com/thirdweb-deploy/contract-extensions) to create your own NFT Collection smart contract + application in our [next template](https://replit.com/@thirdweb-dev/Create-an-NFT-collection-with-Solidity-thirdweb#.replit).
+Learn how to use thirdweb's [Contract Extensions](https://portal.thirdweb.com/thirdweb-deploy/contract-extensions) to create your own NFT Collection smart contract + application in our [next template](https://replit.com/@thirdweb/Create-an-NFT-collection-with-Solidity-thirdweb#.replit).
