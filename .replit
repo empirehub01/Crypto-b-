@@ -23,17 +23,15 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "workflow.run"
-args = "Crypto Trading Platform"
+args = "Crypto Black Market"
 
 [[workflows.workflow]]
-name = "Crypto Trading Platform"
+name = "Crypto Black Market"
 author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = """
-bash -c \"cd backend && PORT=3001 npm start &
-cd frontend && npm run dev\""""
+args = "bash -c \"cd backend && node server.js & cd frontend && npm run dev\""
 waitForPort = 5000
 
 [workflows.workflow.metadata]
